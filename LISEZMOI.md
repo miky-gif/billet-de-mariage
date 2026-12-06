@@ -1,0 +1,46 @@
+# Billet numérique : Manuela & Jorel
+
+Site statique (HTML, CSS, JavaScript) : il ne dépend d'aucun service externe, hormis la carte Google Maps.
+
+## Liens personnalisés
+
+Chaque invité reçoit son propre lien :
+
+```
+https://VOTRE-SITE/?nom=Franck%20FOTSO&cat=Famille%20mariée&code=HS8C
+```
+
+| Paramètre | Rôle | Exemple |
+|---|---|---|
+| `nom` | Nom de l'invité. La casse est corrigée automatiquement : « jean-paul MBARGA » devient « Jean-Paul Mbarga » | `Jean-Paul%20MBARGA` |
+| `cat` | Catégorie d'invité | `Amis%20du%20marié` |
+| `code` | Code du billet, préfixé de `MJ27-` à l'affichage et dans le QR | `K7P2` |
+| `ouvert=1` | Facultatif : arrive directement sur le site, sans l'enveloppe | |
+
+Le QR code contient le code d'entrée (`MJ27-K7P2`).
+Sans paramètres, la page affiche l'invité de démonstration défini dans `config.js`.
+
+## Ce qu'on modifie, et où
+
+- **Infos pratiques** (numéro WhatsApp du RSVP, musique, adresse du site, date, liens « Inspirations de tenues ») : `assets/js/config.js`
+- **Textes** (programme, lieu, code vestimentaire et couleurs du dress code, date limite de réponse) : `index.html`
+- **Photos** : remplacer les fichiers dans `assets/img/` en gardant les mêmes noms :
+  `photo-accueil.webp` (haut de page), `photo-couple.webp`, `photo-bande.webp` (derrière le compte à rebours),
+  `photo-lieu.webp` (section « Détails » : les Jardins de René),
+  `photo-galerie-1.webp` à `photo-galerie-3.webp`, `fond-bouquet.webp` (fond floral), `bouquet.webp` (petit bouquet sous la photo d'accueil et en bas de page)
+- **Couleurs** : charte tirée du dress code (Dusty Pink, Coral, Peach, Salmon, Nude / Beige, Champagne), variables en haut de `assets/css/style.css`
+- **Design** : basé sur la maquette « Invitation Manuela & Jorel v3 (12) », avec des finitions en plus (photo d'accueil plein écran, ornements dorés, frise du déroulé, photos agrandissables, apparition douce au défilement)
+
+## Mise en ligne
+
+Déposer le dossier `site/` tel quel sur n'importe quel hébergeur statique : Netlify (glisser-déposer sur app.netlify.com/drop), Vercel, GitHub Pages, ou un hébergement classique.
+
+Une fois l'adresse connue :
+
+1. Renseigner `siteUrl` dans `config.js`.
+2. Dans `index.html`, mettre l'adresse complète dans la balise `og:image`, pour que l'aperçu s'affiche dans WhatsApp.
+
+## Tester en local
+
+Ouvrir `index.html` dans le navigateur.
+Pour voir un billet personnalisé, ajouter les paramètres à la fin de l'adresse : `index.html?nom=Jean%20Dupont&cat=Amis&code=AB12`

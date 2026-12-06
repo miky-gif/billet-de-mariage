@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Manuela &amp; Jorel, 6 février 2027</title>
+  <meta name="description" content="Manuela et Jorel vous invitent à célébrer leur mariage le samedi 6 février 2027 aux Jardins de René, à Yaoundé.">
+  <meta name="theme-color" content="#F8EDE6">
+
+  <!-- Aperçu du lien dans WhatsApp : une fois le site en ligne, mettre l'adresse complète de l'image -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Manuela &amp; Jorel vous invitent à leur mariage">
+  <meta property="og:description" content="Samedi 6 février 2027, aux Jardins de René à Yaoundé.">
+  <meta property="og:image" content="assets/img/apercu-partage.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/img/icone.png">
+  <link rel="apple-touch-icon" href="assets/img/icone.png">
+  <link rel="preload" href="assets/img/sceau.webp" as="image">
+  <link rel="preload" href="assets/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-locked">
+
+  <!-- Ornement doré réutilisé entre les sections -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="or" gradientUnits="userSpaceOnUse" x1="0" x2="200" y1="0" y2="0">
+        <stop offset="0" stop-color="#E8A598" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#C8644F"/>
+        <stop offset="1" stop-color="#E8A598" stop-opacity="0"/>
+      </linearGradient>
+      <symbol id="orn" viewBox="0 0 200 16">
+        <path d="M0 8H86M114 8H200" stroke="url(#or)" stroke-width="1"/>
+        <path d="M100 2l6 6-6 6-6-6z" fill="none" stroke="#C8644F" stroke-width="1"/>
+        <circle cx="100" cy="8" r="1.6" fill="#C8644F"/>
+        <circle cx="89" cy="8" r="1.2" fill="#E8A598"/><circle cx="111" cy="8" r="1.2" fill="#E8A598"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Fond floral -->
+  <div class="bg-flowers" aria-hidden="true"></div>
+
+  <!-- Enveloppe -->
+  <div class="env" id="env" data-phase="closed">
+    <div class="env-flaps" aria-hidden="true">
+      <div class="flap flap-top"></div>
+      <div class="flap flap-bottom"></div>
+      <div class="flap flap-left"></div>
+      <div class="flap flap-right"></div>
+    </div>
+    <img class="env-seal" src="assets/img/sceau.webp" alt="">
+    <p class="env-hint" aria-hidden="true">Touchez le sceau</p>
+    <button class="env-btn" id="envBtn" type="button" aria-label="Ouvrir l’invitation de Manuela et Jorel"></button>
+  </div>
+
+  <main class="page">
+
+    <!-- Accueil : photo + informations, le tout tient dans le premier écran -->
+    <header class="hero">
+    <div class="photo photo-hero">
+      <img src="assets/img/photo-accueil.webp" alt="Manuela et Jorel" fetchpriority="high">
+    </div>
+
+    <section class="pad intro">
+      <img class="corsage" src="assets/img/bouquet.webp" alt="" aria-hidden="true">
+      <h1 class="ttl intro-names">Manuela <span class="amp">&amp;</span> Jorel</h1>
+      <p class="txt intro-sub">Vous invitent à célébrer<br>leur mariage</p>
+
+      <div class="date">
+        <div class="ttl date-side">Samedi</div>
+        <div class="date-mid">
+          <div class="ttl date-month">Fév</div>
+          <div class="ttl date-day">06</div>
+        </div>
+        <div class="ttl date-side">à 09h30</div>
+      </div>
+      <div class="ttl date-year">2027</div>
+      <div class="chroma" aria-hidden="true"><i style="background:#E8A598"></i><i style="background:#E07560"></i><i style="background:#F2B097"></i><i style="background:#F4A28C"></i><i style="background:#EDD5C0"></i><i class="chroma-light" style="background:#F5E6D3"></i></div>
+    </section>
+    </header>
+
+    <!-- Musique (affichée seulement si un fichier est défini dans config.js) -->
+    <div class="music" id="musicBar" hidden>
+      <button type="button" class="music-btn" id="musicBtn" aria-label="Écouter notre chanson">▶</button>
+      <div class="txt music-label">Notre chanson</div>
+    </div>
+
+    <div class="photo photo-couple">
+      <img src="assets/img/photo-couple.webp" alt="Manuela et Jorel" loading="lazy">
+    </div>
+
+    <!-- Compte à rebours -->
+    <section class="countdown">
+      <img class="countdown-img" src="assets/img/photo-bande.webp" alt="" loading="lazy">
+      <div class="countdown-fade" aria-hidden="true"></div>
+      <div class="pad countdown-in reveal">
+        <div class="script countdown-le">Le</div>
+        <h2 class="ttl countdown-ttl">Compte à rebours</h2>
+        <div class="txt countdown-sub">Avant notre oui</div>
+        <div class="count" aria-live="off">
+          <div class="count-box"><span class="ttl count-n" id="cdD">00</span><span class="txt count-u">Jours</span></div>
+          <div class="count-box"><span class="ttl count-n" id="cdH">00</span><span class="txt count-u">Heures</span></div>
+          <div class="count-box"><span class="ttl count-n" id="cdM">00</span><span class="txt count-u">Minutes</span></div>
+          <div class="count-box"><span class="ttl count-n" id="cdS">00</span><span class="txt count-u">Secondes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Détails -->
+    <div class="pad heading reveal">
+      <div class="script heading-script">les</div>
+      <h2 class="ttl heading-ttl">Détails</h2>
+      <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    </div>
+
+    <div class="photo photo-place">
+      <img src="assets/img/photo-lieu.webp" alt="Les Jardins de René, Yaoundé" loading="lazy">
+    </div>
+
+    <section class="pad block block-first reveal">
+      <h3 class="band">Le lieu</h3>
+      <p class="txt block-text">Les Jardins de René<br>Yaoundé, Cameroun<br>Accueil dès 09h30</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Les%20Jardins%20de%20Ren%C3%A9%20Yaound%C3%A9" target="_blank" rel="noopener" class="gold mt-20">Google Maps</a>
+    </section>
+
+    <section class="pad schedule-wrap reveal">
+      <h2 class="ttl heading-ttl">Le déroulé</h2>
+      <div class="script heading-script heading-after">de la journée</div>
+
+      <ol class="timeline">
+        <li><span class="ttl tl-when">09h30</span><span class="tl-dot" aria-hidden="true"></span><span class="txt tl-what">Accueil des invités</span></li>
+        <li><span class="ttl tl-when">À confirmer</span><span class="tl-dot" aria-hidden="true"></span><span class="txt tl-what">Cérémonie</span></li>
+        <li><span class="ttl tl-when">Dans la foulée</span><span class="tl-dot" aria-hidden="true"></span><span class="txt tl-what">Réception et dîner</span></li>
+        <li><span class="ttl tl-when">Jusqu’au bout</span><span class="tl-dot" aria-hidden="true"></span><span class="txt tl-what">Danse et surprises</span></li>
+      </ol>
+    </section>
+
+    <section class="pad block reveal">
+      <h3 class="band">La réception</h3>
+      <p class="txt block-text">Nous serions heureux de vous<br>compter parmi nous pour le repas,<br>les discours et la danse,<br>juste après la cérémonie.</p>
+    </section>
+
+    <section class="pad block reveal">
+      <h3 class="band">La tenue</h3>
+      <div class="palette">
+        <p class="txt palette-kicker">Dress code</p>
+        <ul class="palette-list">
+          <li><span class="palette-dot" style="background:#E8A598"></span><span class="txt palette-name">Dusty Pink</span></li>
+          <li><span class="palette-dot" style="background:#E07560"></span><span class="txt palette-name">Coral</span></li>
+          <li><span class="palette-dot" style="background:#F2B097"></span><span class="txt palette-name">Peach</span></li>
+          <li><span class="palette-dot" style="background:#F4A28C"></span><span class="txt palette-name">Salmon</span></li>
+          <li><span class="palette-dot" style="background:#EDD5C0"></span><span class="txt palette-name">Nude / Beige</span></li>
+          <li><span class="palette-dot palette-dot-light" style="background:#F5E6D3"></span><span class="txt palette-name">Champagne</span></li>
+        </ul>
+      </div>
+
+      <!-- Inspirations de tenues : les liens se règlent dans config.js -->
+      <div class="insp" id="inspBlock">
+        <p class="txt insp-kicker">Inspirations de tenues</p>
+        <div class="dress">
+          <a class="dress-col insp-card" id="inspDames" href="#" target="_blank" rel="noopener">
+            <svg class="dress-ic" viewBox="0 0 34 44" aria-hidden="true"><path d="M12.5 2.5 13.6 9M21.5 2.5 20.4 9M13.6 9Q17 11.4 20.4 9L21.2 17Q17 18.6 12.8 17ZM12.8 17 5 40.5Q17 44 29 40.5L21.2 17" fill="none" stroke="#C8644F" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span class="ttl insp-title">Dames</span>
+            <span class="txt insp-link">Voir les modèles <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="dress-col insp-card" id="inspMessieurs" href="#" target="_blank" rel="noopener">
+            <svg class="dress-ic" viewBox="0 0 48 26" aria-hidden="true"><path d="M21 13 4.5 4.2Q2 13 4.5 21.8Z M27 13 43.5 4.2Q46 13 43.5 21.8Z" fill="none" stroke="#C8644F" stroke-width="1.3" stroke-linejoin="round"/><rect x="20.5" y="9" width="7" height="8" rx="2.2" fill="none" stroke="#C8644F" stroke-width="1.3"/></svg>
+            <span class="ttl insp-title">Messieurs</span>
+            <span class="txt insp-link">Voir les modèles <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Billet -->
+    <section id="billet" class="pad block block-ticket reveal">
+      <h3 class="band">Votre billet</h3>
+      <div class="chroma chroma-ticket" aria-hidden="true"><i style="background:#E8A598"></i><i style="background:#E07560"></i><i style="background:#F2B097"></i><i style="background:#F4A28C"></i><i style="background:#EDD5C0"></i><i class="chroma-light" style="background:#F5E6D3"></i></div>
+
+      <p class="txt block-text small">Billet nominatif établi au nom de</p>
+      <p class="ttl ticket-name" data-bind="nom"></p>
+      <p class="txt ticket-cat" data-bind="cat"></p>
+
+      <button type="button" class="ticket-qr" data-open-qr data-qr aria-label="Agrandir le QR code du billet"></button>
+      <p class="ttl ticket-code" data-bind="codeComplet"></p>
+      <p class="txt ticket-hint">À présenter à l’entrée</p>
+
+      <button type="button" class="gold mt-18" data-open-qr>Afficher en plein écran</button>
+      <div class="pair">
+        <a href="#" id="icsBtn" download="Mariage-Manuela-Jorel.ics" class="thin" style="flex:.8">Agenda</a>
+        <button type="button" class="thin" id="shareBtn" style="flex:1.2">Partager mon billet</button>
+      </div>
+    </section>
+
+    <!-- Photos -->
+    <div class="pad gallery reveal">
+      <button type="button" class="photo g-tile"><img src="assets/img/photo-galerie-1.webp" alt="Manuela et Jorel" loading="lazy"></button>
+      <button type="button" class="photo g-tile"><img src="assets/img/photo-galerie-2.webp" alt="Manuela et Jorel" loading="lazy"></button>
+      <button type="button" class="photo g-wide"><img src="assets/img/photo-galerie-3.webp" alt="Manuela et Jorel" loading="lazy"></button>
+    </div>
+
+    <!-- RSVP -->
+    <section id="rsvp" class="pad rsvp reveal">
+      <svg class="orn orn-top" aria-hidden="true"><use href="#orn"/></svg>
+      <div class="txt rsvp-kicker">Merci de répondre</div>
+      <h2 class="ttl rsvp-big">RSVP</h2>
+      <div class="txt rsvp-date">Avant le 15 janvier 2027</div>
+
+      <div id="rsvpChoice" class="rsvp-choice">
+        <button type="button" class="gold" data-rsvp="yes">Je serai là</button>
+        <button type="button" class="thin mt-9" data-rsvp="no">Je ne pourrai pas venir</button>
+      </div>
+
+      <div id="rsvpNote" class="rsvp-note" hidden>
+        <div class="ttl rsvp-title" id="rsvpTitle"></div>
+        <div class="txt rsvp-sub" id="rsvpSub"></div>
+        <textarea id="rsvpMsg" rows="3" placeholder="Un mot pour les mariés"></textarea>
+        <a href="#" id="rsvpSend" target="_blank" rel="noopener" class="gold mt-10">Envoyer ma réponse</a>
+        <button type="button" class="txt rsvp-reset" id="rsvpReset">Modifier ma réponse</button>
+      </div>
+    </section>
+
+    <!-- Fin -->
+    <footer class="pad foot reveal">
+      <img class="foot-bouquet" src="assets/img/bouquet.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="mono">M<span>&amp;</span>J</div>
+      <div class="ttl foot-names">Manuela <span class="amp">&amp;</span> Jorel</div>
+      <div class="txt foot-sub">Avec toute notre affection</div>
+      <div class="foot-btns">
+        <a href="#" id="siteLink" target="_blank" rel="noopener" class="thin" hidden></a>
+        <button type="button" class="thin" id="replayBtn">Revoir l’enveloppe</button>
+      </div>
+      <div class="txt foot-code">Billet <span data-bind="codeComplet"></span></div>
+    </footer>
+  </main>
+
+  <!-- QR plein écran -->
+  <div class="qr-full" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrName" hidden>
+    <div class="txt qr-kicker">Billet nominatif</div>
+    <div class="ttl qr-name" id="qrName" data-bind="nom"></div>
+    <div class="qr-box" data-qr></div>
+    <div class="ttl qr-code" data-bind="codeComplet"></div>
+    <div class="txt qr-place">Les Jardins de René, 6 février 2027</div>
+    <button type="button" class="thin qr-close" id="qrClose">Fermer</button>
+  </div>
+
+  <!-- Photo en grand -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+    <img id="lbImg" alt="">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Photo précédente"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Photo suivante"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/qrcode.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
