@@ -36,7 +36,12 @@
   var env = $('#env'), envBtn = $('#envBtn'), timers = [];
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-  function lock(on) { document.body.classList.toggle('is-locked', on); }
+  // Verrou de défilement : seulement pour la visionneuse photo.
+  // L'enveloppe, elle, ne verrouille jamais la page (c'était la cause des blocages au premier défilement).
+  function lock(on) { document.documentElement.classList.toggle('is-locked', on); }
+
+  // Toujours repartir du haut de la page à l'ouverture (pas de position restaurée sous l'enveloppe)
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   function openEnvelope() {
     if (env.getAttribute('data-phase') !== 'closed') return;
@@ -45,9 +50,9 @@
     envBtn.setAttribute('aria-label', 'Invitation ouverte');
     if (C.musique && !playing) playMusic();
     window.scrollTo(0, 0);
-    // La page redevient défilable dès que les rabats s'ouvrent (plus de blocage pendant l'animation)
-    later(function () { env.setAttribute('data-phase', 'flaps'); lock(false); }, 320);
-    later(function () { env.hidden = true; }, 2220);
+    later(function () { env.setAttribute('data-phase', 'flaps'); }, 320);
+    // Rabats terminés vers 1,85 s : l'enveloppe est retirée aussitôt
+    later(function () { env.hidden = true; }, 1900);
   }
 
   function replay() {
@@ -57,16 +62,17 @@
       env.setAttribute('data-phase', 'closed');
       envBtn.setAttribute('aria-label', 'Ouvrir l’invitation de Manuela et Jorel');
       env.hidden = false;
-      lock(true);
       window.scrollTo(0, 0);
     }, 520);
   }
 
   envBtn.addEventListener('click', openEnvelope);
   $('#replayBtn').addEventListener('click', replay);
+  // Enveloppe fermée : la molette ne fait pas défiler la page cachée dessous
+  env.addEventListener('wheel', function (e) { if (env.getAttribute('data-phase') === 'closed') e.preventDefault(); }, { passive: false });
 
   // ?ouvert=1 dans le lien = arrive directement sur le site, sans l'enveloppe
-  if (q.get('ouvert') === '1') { env.hidden = true; lock(false); }
+  if (q.get('ouvert') === '1') env.hidden = true;
 
   /* ─────────── Musique ─────────── */
   var audio = null, playing = false, musicBtn = $('#musicBtn');
