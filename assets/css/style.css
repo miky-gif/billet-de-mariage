@@ -26,7 +26,7 @@ p,h1,h2,h3,ol{margin:0;font-weight:inherit}
 button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
 
 /* Fond floral */
-.bg-flowers{position:fixed;inset:0;z-index:0;pointer-events:none;background:url("../img/fond-bouquet.webp") center / cover no-repeat;opacity:.22}
+.bg-flowers{position:fixed;inset:0;z-index:0;pointer-events:none;background:url("../img/fond-bouquet.webp") center / cover no-repeat;opacity:.22;transform:translateZ(0);will-change:transform;backface-visibility:hidden}
 
 /* Colonne centrée */
 .page{position:relative;z-index:1;max-width:470px;margin:0 auto;overflow-x:hidden;background:rgba(255,251,248,.88);box-shadow:0 0 0 1px rgba(232,165,152,.18),0 0 70px rgba(63,50,45,.12)}
@@ -52,8 +52,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 .gold{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:46px;border:none;border-radius:999px;background:var(--gold-grad);color:var(--ink);font-family:'Lora',serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 6px 16px -8px rgba(200,100,79,.55),inset 0 1px 0 rgba(255,255,255,.6);transition:filter .3s ease,transform .2s ease}
 .gold:hover{filter:brightness(1.05)}
 .gold:active{transform:translateY(1px)}
-.gold::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-20deg);animation:sheen 5s ease-in-out 2s infinite}
-@keyframes sheen{0%,70%{left:-60%}100%{left:130%}}
+.gold::after{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:translateX(-120%) skewX(-20deg);animation:sheen 5s ease-in-out 2s infinite;will-change:transform;pointer-events:none}
+@keyframes sheen{0%,70%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(280%) skewX(-20deg)}}
 .thin{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.4);color:var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:border-color .3s ease,color .3s ease,background .3s ease}
 .thin:hover{border-color:var(--bronze);color:var(--brown);background:rgba(255,255,255,.8)}
 .pair{display:flex;gap:9px;margin-top:9px}
@@ -68,7 +68,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 .photo-hero{flex:1 1 auto;min-height:240px;background:transparent;
   -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 58%,rgba(0,0,0,.82) 70%,rgba(0,0,0,.45) 82%,rgba(0,0,0,.14) 92%,rgba(0,0,0,0) 100%);
   mask-image:linear-gradient(to bottom,#000 0,#000 58%,rgba(0,0,0,.82) 70%,rgba(0,0,0,.45) 82%,rgba(0,0,0,.14) 92%,rgba(0,0,0,0) 100%)}
-.photo-hero img{object-position:50% 35%;animation:zoom 14s ease-out both}
+.photo-hero img{object-position:50% 35%;animation:zoom 7s ease-out both;backface-visibility:hidden}
 @keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 .photo-couple{height:38svh;min-height:240px}
 .photo-couple img{object-position:50% 30%}
@@ -78,7 +78,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 
 /* ───── Enveloppe ───── */
 .env{position:fixed;inset:0;z-index:40;overflow:hidden;background-color:#4A222A;transition:background-color .7s ease}
-.env[data-phase="flaps"]{background-color:rgba(74,34,42,0)}
+.env[data-phase="flaps"]{background-color:rgba(74,34,42,0);pointer-events:none}
 .env-flaps{position:absolute;inset:0;perspective:2100px;pointer-events:none}
 .flap{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform,opacity;background:url("../img/enveloppe-mobile.webp") center / 100% 100% no-repeat;transition:transform 1.25s cubic-bezier(.33,0,.2,1),opacity .5s ease}
 @media (min-aspect-ratio:1/1){.flap{background-image:url("../img/enveloppe-pc.webp")}}
@@ -208,7 +208,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 .rsvp{padding-top:46px;text-align:center;scroll-margin-top:20px;background:radial-gradient(70% 34% at 50% 26%,rgba(242,176,151,.26),rgba(242,176,151,0) 70%)}
 .orn-top{margin:0 auto 18px}
 .rsvp-kicker{font-size:10px;letter-spacing:.3em}
-.rsvp-big{font-size:clamp(56px,17vw,76px);letter-spacing:.08em;line-height:1;margin-top:8px;background:linear-gradient(100deg,var(--coral),var(--salmon) 25%,#FCE6DA 45%,var(--dusty) 65%,var(--coral));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite alternate}
+.rsvp-big{font-size:clamp(56px,17vw,76px);letter-spacing:.08em;line-height:1;margin-top:8px;background:linear-gradient(100deg,var(--coral),var(--salmon) 25%,#FCE6DA 45%,var(--dusty) 65%,var(--coral));background-size:220% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.js-reveal .rsvp.in .rsvp-big{animation:shine 3.2s ease-out .3s 1 both}
 @keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
 .rsvp-date{font-size:11px;margin-top:10px}
 .rsvp-choice{margin-top:22px}
@@ -254,7 +255,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .flap{transition-duration:.001ms !important;transition-delay:0s !important}
-  .env-seal,.photo-hero img,.gold::after,.rsvp-big{animation:none}
+  .env-seal,.photo-hero img,.gold::after,.rsvp-big,.js-reveal .rsvp.in .rsvp-big{animation:none}
   .env-hint{animation:none;opacity:1}
   .js-reveal .reveal{opacity:1;transform:none;transition:none}
 }

@@ -44,8 +44,10 @@
     env.setAttribute('data-phase', 'seal');
     envBtn.setAttribute('aria-label', 'Invitation ouverte');
     if (C.musique && !playing) playMusic();
-    later(function () { env.setAttribute('data-phase', 'flaps'); }, 320);
-    later(function () { window.scrollTo(0, 0); env.hidden = true; lock(false); }, 2220);
+    window.scrollTo(0, 0);
+    // La page redevient défilable dès que les rabats s'ouvrent (plus de blocage pendant l'animation)
+    later(function () { env.setAttribute('data-phase', 'flaps'); lock(false); }, 320);
+    later(function () { env.hidden = true; }, 2220);
   }
 
   function replay() {
@@ -87,12 +89,15 @@
   var target = new Date(C.dateEvenement || '2027-02-06T09:30:00+01:00').getTime();
   var cd = [$('#cdD'), $('#cdH'), $('#cdM'), $('#cdS')];
   function pad(v) { return (v < 10 ? '0' : '') + v; }
+  var last = [];
   function tick() {
+    if (document.hidden) return;
     var s = Math.floor(Math.max(0, target - Date.now()) / 1000);
     [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60]
-      .forEach(function (v, i) { cd[i].textContent = pad(v); });
+      .forEach(function (v, i) { var t = pad(v); if (last[i] !== t) { cd[i].textContent = t; last[i] = t; } });
   }
   tick(); setInterval(tick, 1000);
+  document.addEventListener('visibilitychange', tick);
 
   /* ─────────── Agenda (.ics) ─────────── */
   function icsDate(t) { return new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
@@ -218,13 +223,10 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     $$('.reveal').forEach(function (el) { io.observe(el); });
-    // Sécurité : tout bloc déjà à l'écran s'affiche, même si l'observateur tarde
-    var sweep = function () {
-      $$('.reveal:not(.in)').forEach(function (el) {
-        if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add('in'); io.unobserve(el); }
-      });
-    };
-    window.addEventListener('load', function () { setTimeout(sweep, 1200); });
-    window.addEventListener('scroll', sweep, { passive: true });
+    // Sécurité : une seule vérification peu après l'ouverture (aucun calcul pendant le défilement)
+    setTimeout(function () {
+      var vh = window.innerHeight, els = $$('.reveal:not(.in)'), tops = els.map(function (el) { return el.getBoundingClientRect().top; });
+      els.forEach(function (el, i) { if (tops[i] < vh) { el.classList.add('in'); io.unobserve(el); } });
+    }, 1500);
   }
 })();
