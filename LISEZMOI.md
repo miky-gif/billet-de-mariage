@@ -41,7 +41,8 @@ Déposer le dossier `site/` tel quel sur n'importe quel hébergeur statique : Ne
 Une fois l'adresse connue :
 
 1. Renseigner `siteUrl` dans `config.js`.
-2. Dans `index.html`, mettre l'adresse complète dans la balise `og:image`, pour que l'aperçu s'affiche dans WhatsApp.
+2. L'aperçu du lien (image de l'enveloppe scellée, `assets/img/apercu-enveloppe.jpg`) est réglé pour **https://billet-de-mariage.vercel.app/**. Si le site change de domaine, remplacer cette adresse dans les balises `og:url`, `og:image`, `og:image:secure_url` et `twitter:image` en haut de `index.html`.
+3. WhatsApp garde les aperçus en mémoire : pour voir le nouvel aperçu, partager le lien avec un paramètre en plus (ex. `?v=2`) ou un lien d'invité.
 
 ## Tester en local
 
