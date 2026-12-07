@@ -154,6 +154,35 @@
   });
   if (!C.inspirationsDames && !C.inspirationsMessieurs) $('#inspBlock').hidden = true;
 
+  /* ─────────── Hébergement : flèches du slider ─────────── */
+  var slider = $('#staySlider'), prevB = $('#stayPrev'), nextB = $('#stayNext'), navTick = false;
+  function step() { var c = slider.querySelector('.stay-card'); return c ? c.offsetWidth + 12 : 240; }
+  function updateNav() {
+    navTick = false;
+    var max = slider.scrollWidth - slider.clientWidth - 2;
+    prevB.disabled = slider.scrollLeft <= 2;
+    nextB.disabled = slider.scrollLeft >= max;
+  }
+  prevB.addEventListener('click', function () { slider.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  nextB.addEventListener('click', function () { slider.scrollBy({ left: step(), behavior: 'smooth' }); });
+  slider.addEventListener('scroll', function () { if (!navTick) { navTick = true; requestAnimationFrame(updateNav); } }, { passive: true });
+  updateNav();
+
+  /* ─────────── Cadeaux (numéro de compte) ─────────── */
+  var gift = C.cadeau || {};
+  if (gift.numero) {
+    $('#giftBank').textContent = gift.banque || '';
+    $('#giftNumber').textContent = gift.numero;
+    $('#giftHolder').textContent = gift.titulaire ? 'Au nom de ' + gift.titulaire : '';
+    $('#giftInfo').hidden = false;
+    $('#giftSoon').hidden = true;
+    var giftCopy = $('#giftCopy');
+    giftCopy.addEventListener('click', function () {
+      var done = function () { flash(giftCopy, 'Numéro copié'); };
+      copy(gift.numero).then(done, done);
+    });
+  }
+
   var siteLink = $('#siteLink');
   if (C.siteUrl) {
     siteLink.href = C.siteUrl;

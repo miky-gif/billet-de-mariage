@@ -35,6 +35,12 @@ window.BILLET = {
   inspirationsDames: 'https://www.pinterest.com/search/pins/?q=' + encodeURIComponent('wedding guest dress dusty pink coral peach champagne'),
   inspirationsMessieurs: 'https://www.pinterest.com/search/pins/?q=' + encodeURIComponent('men wedding guest outfit beige champagne suit coral tie'),
 
+  // Section « Cadeaux » : coordonnées pour soutenir les mariés.
+  // Tant que « numero » est vide, le site affiche « communiqué très prochainement ».
+  // Exemple : banque: 'Afriland First Bank', numero: '10005 00001 01234567890 12', titulaire: 'Manuela et Jorel'
+  // (on peut aussi mettre un numéro Orange Money / MTN MoMo dans « numero » et « Orange Money » dans « banque »)
+  cadeau: { banque: '', numero: '', titulaire: '' },
+
   // Invité affiché quand le lien ne contient pas de paramètres
   // (aperçu / démonstration). Les vrais liens sont de la forme :
   //   index.html?nom=Franck%20FOTSO&cat=Famille%20mariée&code=HS8C
